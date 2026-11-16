@@ -1,0 +1,44 @@
+// =====================================================================
+// .vscode/tasks.json: as TAREFAS do VS Code desta pasta.
+// Uma tarefa é um comando que o VS Code roda por você. Esta liga o script de sessões
+// automáticas do Software de Estudos assim que a pasta PRATICAS DE PROGRAMAÇÃO é aberta.
+// O script mede o tempo que você passa ativo estudando e manda a sessão para o app.
+// Este arquivo aceita comentários (o VS Code lê "JSON com comentários").
+// =====================================================================
+{
+  // A versão do formato de tarefas do VS Code (sempre "2.0.0").
+  "version": "2.0.0",
+  // A lista de tarefas. Aqui só tem uma.
+  "tasks": [
+    {
+      // O nome que aparece no menu Terminal > Executar Tarefa.
+      "label": "Sessões automáticas (Software de Estudos)",
+      // "shell" = roda no terminal, como se você digitasse o comando.
+      "type": "shell",
+      // O programa: o Python.
+      "command": "python",
+      // Os argumentos: o caminho do script e a pasta aberta (${workspaceFolder} = esta pasta).
+      // PARA MUDAR: se o projeto Software de Estudos mudar de lugar, troque o caminho aqui.
+      "args": [
+        "C:/Users/gabdu/OneDrive/Área de Trabalho/SORFTWARE ESTUDOS/software-de-estudos/scripts/sessoes_automaticas.py",
+        "${workspaceFolder}"
+      ],
+      // "folderOpen" = roda sozinha quando a pasta é aberta.
+      // Na primeira vez, o VS Code pergunta se pode rodar tarefas automáticas: responda "Permitir".
+      "runOptions": { "runOn": "folderOpen" },
+      // Fica rodando em segundo plano (não é uma tarefa que "termina").
+      "isBackground": true,
+      // Não procura erros de compilação na saída (é só um script).
+      "problemMatcher": [],
+      // Como o terminal da tarefa aparece:
+      "presentation": {
+        // "silent" = abre o terminal sem pular na frente do que você está fazendo.
+        "reveal": "silent",
+        // Um terminal só para esta tarefa.
+        "panel": "dedicated",
+        // Não limpa o terminal ao começar.
+        "clear": false
+      }
+    }
+  ]
+}
