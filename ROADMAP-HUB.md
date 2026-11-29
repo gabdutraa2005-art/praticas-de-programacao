@@ -10,9 +10,18 @@ Fica fora do repositório de propósito: o repositório é público e este arqui
 
 1. **Faltam peças que o Hub usa em todo lugar:** HTTP e APIs, Node e npm, `async`/`await`, Zod, testes, permissões no banco (RLS) e Docker.
 2. **Angular, Kafka e Spring Boot não aparecem no Hub.** Adia esses três (ver "O que sai do plano").
-3. **O Mundo 3 do Python vem antes do JavaScript, e não depois.** Funções, listas, dicionários e exceções valem em qualquer linguagem, e as automações do Hub em Python são o primeiro código dele que tu vais conseguir ler.
+3. ~~**O Mundo 3 do Python vem antes do JavaScript, e não depois.**~~ Mudou em 27/11/2026 (ver "Mudança de 27/11/2026" abaixo).
 
 **A meta não é ler o Hub inteiro.** Ele tem uns 210 mil linhas e cresce toda semana. A meta é pegar **uma fatia** (uma função do sistema, como o mural de avisos) e seguir ela de ponta a ponta. Isso é possível porque todos os módulos repetem o mesmo desenho: quem aprende um consegue ler os outros. E os comentários do código estão em português e explicam o porquê, o que ajuda muito.
+
+## Mudança de 27/11/2026: JavaScript e TypeScript antes do Python Mundo 3
+
+Quase tudo o que tu usas hoje é TypeScript com Postgres: o Hub, o `CRM` (Next.js), o `software-de-estudos` (Fastify, Zod, React) e o `software-ecommerce`. O Python aparece só nas automações do Hub (uns 12 mil de 210 mil linhas).
+
+- **O que muda:** os assuntos do Mundo 3 (funções, listas, dicionários, exceções) passam a ser estudados **em JavaScript** (funções, arrays, objetos, `try/catch`). O Python Mundo 3 e o **Nível 2** vão para depois do Nível 4.
+- **O que não muda:** fechar o Mundo 2 primeiro (exercícios 58 a 71, em Python ou refeitos em JS), JavaScript puro antes de TypeScript e React, e SQL no plano.
+- **Treino antes do Hub:** fazer a primeira fatia de ponta a ponta no `software-de-estudos`, que tem a mesma stack do Hub e só uns 9 mil linhas (ver Nível 4).
+- **Cuidado:** usar TypeScript nos projetos (com a IA escrevendo) não é o mesmo que saber TypeScript. Por isso o JS puro não sai do plano.
 
 ## O que o Hub usa
 
@@ -22,7 +31,7 @@ Fica fora do repositório de propósito: o repositório é público e este arqui
 | Fastify, um servidor de API (TypeScript) | `backend/` | 54 mil linhas | Em parte: falta HTTP, APIs e Node |
 | Zod, que confere se um dado tem o formato certo | `shared/` | 18 mil linhas | ❌ |
 | SQL e Postgres (Supabase), com RLS | `banco/` | 20 mil linhas | SQL ✅ · RLS ❌ |
-| Python | `automacoes/` | 12 mil linhas | ✅ (precisa do Mundo 3) |
+| Python | `automacoes/` | 12 mil linhas | ✅ (precisa do Mundo 3, que agora fica para depois do Nível 4) |
 | Testes (Vitest e Playwright) | arquivos `.test.ts` e `e2e/` | em quase todas as pastas | ❌ |
 | Docker, terminal e Git | para rodar e versionar | | Git ✅ · Docker ❌ |
 
@@ -39,6 +48,8 @@ Os caminhos dos arquivos partem da pasta `PROJETO INTERNO AVT`.
 | 5 · Revisão | olhar uma mudança feita pela IA e julgar | contínuo, depois do 4 |
 
 Exemplo: com 1h por dia (7h por semana), o Nível 4 chega em uns 9 a 11 meses. Com 3h por semana, em uns 20 a 24.
+
+Desde 27/11/2026 a ordem é 1, 3, 4, 5 e só depois 2. As horas acima foram calculadas com a ordem antiga: o Nível 4 deve chegar um pouco antes, porque o Mundo 3 em Python saiu da frente.
 
 ### Nível 1 · Mapa (dá para começar já)
 
@@ -66,6 +77,12 @@ Exemplo: com 1h por dia (7h por semana), o Nível 4 chega em uns 9 a 11 meses. C
   4. TypeScript.
   5. Zod.
   6. React.
+- **Treino antes do Hub:** seguir as sessões de estudo no `software-de-estudos`, explicando o que cada arquivo faz:
+  1. A tela: `frontend/src/telas/Sessoes.tsx`.
+  2. O hook: `frontend/src/hooks/useSessoes.ts`, e a chamada à API em `frontend/src/api/sessoes.ts`.
+  3. O formato dos dados: `shared/src/esquemas/sessoes.ts`.
+  4. A API: `backend/src/modulos/sessoes/rotas.ts`, depois `servico.ts`, depois `repositorio.ts`.
+  5. A tabela: `banco/01-tabelas.sql`.
 - **Marco:** seguir o mural de avisos, de ponta a ponta, explicando o que cada arquivo faz:
   1. A tela: `frontend/src/base/avisos/PaginaAvisos.tsx`.
   2. O hook que busca os dados: `frontend/src/dados/avisos/useAvisos.ts`.
@@ -80,15 +97,18 @@ Exemplo: com 1h por dia (7h por semana), o Nível 4 chega em uns 9 a 11 meses. C
 
 ## A ordem dos estudos (uma lista só)
 
-1. Python Mundo 2 (agora) e o projeto 1 do portfólio.
-2. Python Mundo 3, `re` e `unittest`. Fecha o **Nível 2**.
-3. HTML e CSS, com as landing pages (projetos 3 a 5 do portfólio).
-4. SQL. Fecha o **Nível 3**.
-5. JavaScript, depois HTTP e APIs, depois Node e npm.
-6. TypeScript e Zod.
-7. React, com Vite e Tailwind. Fecha o **Nível 4**.
+Atualizada em 27/11/2026.
+
+1. Fechar o Python Mundo 2 (exercícios 58 a 71), ou refazer esses desafios em JS. E o projeto 1 do portfólio.
+2. JavaScript básico: variáveis, `if`, loops, funções, arrays, objetos e `try/catch` (o que seria o Mundo 3, agora em JS).
+3. HTML e CSS (o mínimo) e o DOM, com as landing pages (projetos 3 a 5 do portfólio).
+4. JSON, `async`/`await`, HTTP e APIs, depois Node e npm.
+5. TypeScript e Zod.
+6. SQL. Fecha o **Nível 3**.
+7. React, com Vite e Tailwind. Primeiro a fatia de treino no `software-de-estudos`, depois o mural de avisos do Hub. Fecha o **Nível 4**.
 8. Testes e Docker. Abre o **Nível 5**.
-9. Os 5 itens do **Nível 6 · Mercado** (abaixo). A lógica (item 1 de lá) começa já, junto com o Python.
+9. Python Mundo 3, `re` e `unittest`. Fecha o **Nível 2**.
+10. Os 5 itens do **Nível 6 · Mercado** (abaixo). A lógica (item 1 de lá) começa já, junto com o Mundo 2.
 
 ## Nível 6 · Mercado (estágio, depois empresa grande)
 

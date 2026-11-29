@@ -15,31 +15,39 @@ Meus estudos de programação, do zero.
 
 Ordem pensada para, no fim, conseguir ler o hub de ponta a ponta.
 
+Atualizado em 27/11/2026: JavaScript e TypeScript vêm antes do Python Mundo 3, porque é o que os meus projetos usam.
+
 **1. Python (agora)**
 - [ ] Mundo 1: fundamentos
-- [ ] Mundo 2: `if`, `for`, `while`
+- [ ] Mundo 2: `if`, `for`, `while` (faltam os exercícios 58 a 71, em Python ou refeitos em JS)
 
-**2. Python, parte 2**
-- [ ] Mundo 3: listas, dicionários, funções, módulos e exceções
-- [ ] Expressões regulares (`re`) e testes com `unittest`
+**2. JavaScript básico**
+- [ ] Variáveis, `if`, loops
+- [ ] Funções, arrays, objetos e `try/catch`
 
 **3. HTML e CSS (primeiros projetos)**
 - [ ] HTML: estrutura da página
 - [ ] CSS: visual
+- [ ] DOM: o JavaScript mexendo na página
 
-**4. Banco de dados**
-- [ ] SQL e PostgreSQL: `SELECT`, `WHERE`, `JOIN`, `GROUP BY`
-
-**5. Web (para o hub)**
-- [ ] JavaScript: comportamento, JSON e `async`/`await`
+**4. Web (para o hub)**
+- [ ] JSON e `async`/`await`
 - [ ] HTTP e APIs: `GET`, `POST` e códigos de resposta
 - [ ] Node e npm
 - [ ] TypeScript: JS com tipos
 - [ ] Zod: conferir o formato dos dados
-- [ ] React + Vite + Tailwind: telas em componentes
 
-**6. Depois**
+**5. Banco de dados**
+- [ ] SQL e PostgreSQL: `SELECT`, `WHERE`, `JOIN`, `GROUP BY`
+
+**6. Telas**
+- [ ] React + Vite + Tailwind: telas em componentes
+- [ ] Ler uma fatia de ponta a ponta no `software-de-estudos`, depois no hub
+
+**7. Depois**
 - [ ] Testes automatizados e Docker
+- [ ] Python Mundo 3: listas, dicionários, funções, módulos e exceções
+- [ ] Expressões regulares (`re`) e testes com `unittest`
 - [ ] Desafios da pasta `Python/Desafios/`
 - [ ] CS50 (Harvard)
 

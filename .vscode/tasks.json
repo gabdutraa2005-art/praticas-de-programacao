@@ -15,14 +15,24 @@
       "label": "Sessões automáticas (Software de Estudos)",
       // "shell" = roda no terminal, como se você digitasse o comando.
       "type": "shell",
-      // O programa: o Python.
+      // O programa: o Python. No Windows o comando se chama "python".
       "command": "python",
       // Os argumentos: o caminho do script e a pasta aberta (${workspaceFolder} = esta pasta).
-      // PARA MUDAR: se o projeto Software de Estudos mudar de lugar, troque o caminho aqui.
+      // PARA MUDAR: se o projeto Software de Estudos mudar de lugar no Windows, troque o caminho aqui.
       "args": [
         "C:/Users/gabdu/OneDrive/Área de Trabalho/SORFTWARE ESTUDOS/software-de-estudos/scripts/sessoes_automaticas.py",
         "${workspaceFolder}"
       ],
+      // No Linux, o VS Code usa este bloco no lugar do "command" e dos "args" de cima:
+      // lá o comando é "python3" e o projeto mora em outra pasta.
+      // PARA MUDAR: se o projeto mudar de lugar no Linux, troque o caminho aqui.
+      "linux": {
+        "command": "python3",
+        "args": [
+          "/home/ruby/Documentos/software-de-estudos/scripts/sessoes_automaticas.py",
+          "${workspaceFolder}"
+        ]
+      },
       // "folderOpen" = roda sozinha quando a pasta é aberta.
       // Na primeira vez, o VS Code pergunta se pode rodar tarefas automáticas: responda "Permitir".
       "runOptions": { "runOn": "folderOpen" },
